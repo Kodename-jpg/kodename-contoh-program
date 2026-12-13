@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Penghitung Klik</title>
+</head>
+<body>
+  <h1 id="judul">Klik tombol di bawah</h1>
+  <input id="nama" type="text" placeholder="Tulis namamu">
+  <button id="tombol">Klik saya</button>
+  <p id="hasil">Belum ada klik.</p>
+
+  <script>
+    let jumlahKlik = 0;
+    const tombol = document.getElementById("tombol");
+    const hasil = document.getElementById("hasil");
+    const kolomNama = document.getElementById("nama");
+    const judul = document.getElementById("judul");
+
+    tombol.addEventListener("click", function () {
+      jumlahKlik = jumlahKlik + 1;
+      const nama = kolomNama.value;
+      if (nama === "") {
+        hasil.textContent = "Kamu sudah klik " + jumlahKlik + " kali.";
+      } else {
+        hasil.textContent = "Halo, " + nama + "! Kamu sudah klik " + jumlahKlik + " kali.";
+      }
+      judul.textContent = "Terima kasih sudah klik!";
+    });
+  </script>
+</body>
+</html>

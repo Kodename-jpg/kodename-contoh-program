@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 40px auto; }
+    li { margin: 6px 0; }
+    .selesai { text-decoration: line-through; color: gray; }
+    button { margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <form id="form-tugas">
+    <input id="input-tugas" type="text" placeholder="Tulis tugas baru">
+    <button type="submit">Tambah</button>
+  </form>
+  <ul id="daftar-tugas"></ul>
+  <p id="info"></p>
+
+  <script>
+    // ===== Logika data (bisa diuji tanpa DOM) =====
+    const KUNCI = "tugas-todo";
+    let daftar = muatTugas();
+    function muatTugas() {
+      try {
+        const teks = localStorage.getItem(KUNCI);
+        const data = teks === null ? [] : JSON.parse(teks);
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        return [];
+      }
+    }
+    function simpanTugas() {
+      localStorage.setItem(KUNCI, JSON.stringify(daftar));
+    }
+    function tambahTugas(teks) {
+      const bersih = teks.trim();
+      if (bersih === "") {
+        return false;
+      }
+      daftar.push({ teks: bersih, selesai: false });
+      simpanTugas();
+      return true;
+    }
+    function hapusTugas(indeks) {
+      daftar.splice(indeks, 1);
+      simpanTugas();
+    }
+    function ubahSelesai(indeks) {
+      daftar[indeks].selesai = !daftar[indeks].selesai;
+      simpanTugas();
+    }
+    // ===== Tampilan (DOM) =====
+    const formulir = document.querySelector("#form-tugas");
+    const input = document.querySelector("#input-tugas");
+    const daftarEl = document.querySelector("#daftar-tugas");
+    const info = document.querySelector("#info");
+    function tampilkan() {
+      daftarEl.innerHTML = "";
+      daftar.forEach(function (tugas, indeks) {
+        const item = document.createElement("li");
+        const centang = document.createElement("input");
+        centang.type = "checkbox";
+        centang.checked = tugas.selesai;
+        centang.addEventListener("change", function () {
+          ubahSelesai(indeks);
+          tampilkan();
+        });
+        const label = document.createElement("span");
+        label.textContent = tugas.teks;
+        if (tugas.selesai) {
+          label.classList.add("selesai");
+        }
+        const tombolHapus = document.createElement("button");
+        tombolHapus.textContent = "Hapus";
+        tombolHapus.addEventListener("click", function () {
+          hapusTugas(indeks);
+          tampilkan();
+        });
+        item.appendChild(centang);
+        item.appendChild(label);
+        item.appendChild(tombolHapus);
+        daftarEl.appendChild(item);
+      });
+      info.textContent = daftar.length === 0
+        ? "Belum ada tugas."
+        : "Total " + daftar.length + " tugas.";
+    }
+    formulir.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (tambahTugas(input.value)) {
+        input.value = "";
+        tampilkan();
+      }
+    });
+    tampilkan();
+  </script>
+</body>
+</html>

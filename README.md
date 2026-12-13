@@ -24,6 +24,7 @@ Penjelasan lengkap tiap program ada di tutorialnya — klik judul untuk membaca.
 | Tutorial | Isi folder | Cara jalan |
 |---|---|---|
 | [Belajar HTML Dasar](https://kodename.my.id/belajar-html-dasar.html) | `contoh.html` | buka file di browser |
+| [Belajar CSS Dasar](https://kodename.my.id/belajar-css-dasar.html) | `index.html`, `style.css` | buka `index.html` di browser |
 | [Belajar JavaScript Dasar](https://kodename.my.id/belajar-javascript-dasar.html) | `contoh.html` | buka file di browser |
 
 ## Pemrograman Lanjutan
